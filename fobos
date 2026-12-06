@@ -9,6 +9,8 @@ authors    = Stefano Zaghi
 
 [scaffold]
 toolchain = linux-gnu
+# LFortran, evaluated without failing CI: scripts/ci/matrix.sh always exits 0 for it (PENF#42)
+matrix    = linux-lfortran
 
 # the one-line installer, scripts/install.sh (FoBiS#217): the modes and the makefile's outputs that differ from its
 # defaults (static-gnu and static-intel are the defaults)

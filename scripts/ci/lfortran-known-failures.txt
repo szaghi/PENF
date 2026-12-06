@@ -1,0 +1,28 @@
+# The PENF doctests that fail with LFortran, read by scripts/ci/matrix.sh (PENF#42): `name  category  note`.
+# Measured with LFortran 0.69.0 in ghcr.io/szaghi/fortran-toolchains:lfortran-0.69-lite, as root (206/226 pass).
+# A test that fails and is not listed is a regression; a listed one that passes is fixed: remove it.
+#
+# r16p-fallback: the LFortran modes build without PENF_R16P (the quad build does not link, lfortran/lfortran#13539,
+#   fixed after 0.69), so R16P is R8P while the expected outputs assume quad precision.
+# ucs4: strings converted between the ASCII/default and the UCS4 character kinds print wrong.
+# compact-array-str: str(n=[..], compact=.true.) prints one padded element per line.
+penf_b_size-doctest-1        r16p-fallback      bit_size(1._R16P): 64, expected 128
+penf_b_size-doctest-5        r16p-fallback      byte_size(1._R16P): 8, expected 16
+penf_stringify-doctest-7     r16p-fallback      str of an R16P
+penf_stringify-doctest-14    r16p-fallback      str of an R16P
+penf_stringify-doctest-15    r16p-fallback      str of an R16P
+penf_stringify-doctest-18    r16p-fallback      str of an R16P
+penf_stringify-doctest-45    r16p-fallback      str of an R16P array
+penf_stringify-doctest-46    r16p-fallback      str of an R16P array
+penf_stringify-doctest-47    r16p-fallback      str of an R16P array
+penf_stringify-doctest-48    r16p-fallback      str of an R16P array
+penf_stringify-doctest-84    r16p-fallback      str of an R16P
+penf_stringify-doctest-91    r16p-fallback      bstr of an R16P
+penf_stringify-doctest-101   r16p-fallback      str of an R16P
+penf_stringify-doctest-3     ucs4               str_ascii of a UCS4 string, printed as ASCII: NUL-padded characters
+penf_stringify-doctest-4     ucs4               str_ascii of a default string assigned to a UCS4 one, printed: garbage
+penf_stringify-doctest-5     ucs4               str_ascii of an ASCII string assigned to a UCS4 one, printed: garbage
+penf_stringify-doctest-6     ucs4               str_ascii of a UCS4 string assigned to a UCS4 one, printed: garbage
+penf_stringify-doctest-49    compact-array-str  str(n=[1._R16P, -2._R16P], compact=.true.)
+penf_stringify-doctest-54    compact-array-str  str(n=[1._R8P, -2._R8P], compact=.true.)
+penf_stringify-doctest-59    compact-array-str  str(n=[1._R4P, -2._R4P], compact=.true.)
