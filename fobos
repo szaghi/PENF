@@ -25,6 +25,7 @@ modes = shared-gnu static-gnu tests-gnu tests-gnu-r4p tests-gnu-r16p
         shared-ibm static-ibm tests-ibm
         shared-ibm-debug static-ibm-debug tests-ibm-debug
         static-pgi
+        static-lfortran tests-lfortran
 
 [common-variables]
 $CSHARED_GNU = -c -fPIC -frealloc-lhs
@@ -34,6 +35,8 @@ $LSHARED     = -shared
 $CSTATIC_GNU = -c -frealloc-lhs
 $CSTATIC_INT = -c -assume realloc_lhs
 $CSTATIC_IBM = -c -qxlf2003=autorealloc
+# LFortran does not preprocess .F90 by itself: --cpp is mandatory
+$CSTATIC_LF  = -c --cpp
 $DEBUG_GNU   = -Og -g3 -Warray-bounds -Wcharacter-truncation -Wline-truncation -Wimplicit-interface -Wimplicit-procedure -Wunderflow -Wuninitialized -fcheck=all -fmodule-private -ffree-line-length-132 -fimplicit-none -fbacktrace -fdump-core -finit-real=nan -std=f2008 -fall-intrinsics
 # ifx (the Intel modes since oneAPI 2025 dropped ifort): no -fp-stack-check (not supported), and no arg_temp_created
 # check (its run-time note on the array temporaries of the R16P allocation doctests breaks their expected output)
@@ -173,6 +176,18 @@ build_dir = ./static/
 output    = libpenf.a
 mklib     = static
 
+# LFortran (alpha, evaluated by the non-blocking Matrix workflow, PENF#42)
+[static-lfortran]
+template  = template-static-lfortran
+target    = src/lib/penf.F90
+build_dir = ./static/
+output    = libpenf.a
+mklib     = static
+
+[tests-lfortran]
+template  = template-static-lfortran
+build_dir = ./exe/
+
 #templates
 [template-base]
 mod_dir         = ./mod/
@@ -189,6 +204,15 @@ template     = template-base
 compiler     = pgi
 cflags       = -c -O3
 exclude_dirs = $EXDIRS
+
+# no PENF_R16P: LFortran 0.69 has kind 16 (selected_real_kind(33,4931) = 16), but its runtime lacks
+# _lfortran_string_read_f128, so a build with quad precision does not link (PENF#42, D2)
+[template-static-lfortran]
+template = template-base
+compiler = lfortran
+cflags   = $CSTATIC_LF $OPTIMIZE
+lflags   = $OPTIMIZE
+preproc  = -D_ASCII_SUPPORTED -D_UCS4_SUPPORTED
 
 [template-shared-gnu]
 template = template-base
