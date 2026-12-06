@@ -2,10 +2,18 @@
 # Measured with LFortran 0.69.0 in ghcr.io/szaghi/fortran-toolchains:lfortran-0.69-lite, as root (206/226 pass).
 # A test that fails and is not listed is a regression; a listed one that passes is fixed: remove it.
 #
-# r16p-fallback: the LFortran modes build without PENF_R16P (the quad build does not link, lfortran/lfortran#13539,
-#   fixed after 0.69), so R16P is R8P while the expected outputs assume quad precision.
-# ucs4: strings converted between the ASCII/default and the UCS4 character kinds print wrong.
-# compact-array-str: str(n=[..], compact=.true.) prints one padded element per line.
+# r16p-fallback: the LFortran modes build without PENF_R16P, because the quad build does not link: the runtime lacks
+#   _lfortran_string_read_f128 (lfortran/lfortran#13539 and #17471, fixed after 0.69.0). So R16P is R8P while the
+#   expected outputs assume quad precision. When a release has the fix, add PENF_R16P and empty this category.
+# ucs4: intrinsic assignment between the ASCII/default and the ISO 10646 kinds copies bytes instead of converting the
+#   characters, in both directions (ASCII to kind 4: lfortran/lfortran#19257; kind 4 to ASCII: not yet reported). str_ascii and str_ucs4 are such
+#   assignments. Once fixed, doctests 4-6 still print a UCS4 string to a default-kind unit, whose encoding is
+#   processor dependent.
+# compact-array-str: generic resolution calls the elemental str_R*P instead of the nonelemental str_a_R*P when an
+#   optional argument both have (compact) is passed, so str returns one string per element (the rule is F2023
+#   15.5.5.2; lfortran/lfortran#16741 lists it).
+# As non-root, 50 more tests fail: LFortran cannot open read-only files such as /proc/meminfo (lfortran/lfortran#16346).
+#   The CI container runs as root, so they are not listed.
 penf_b_size-doctest-1        r16p-fallback      bit_size(1._R16P): 64, expected 128
 penf_b_size-doctest-5        r16p-fallback      byte_size(1._R16P): 8, expected 16
 penf_stringify-doctest-7     r16p-fallback      str of an R16P
