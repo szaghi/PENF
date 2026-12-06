@@ -11,7 +11,7 @@ A modern Fortran compiler with Fortran 2003+ support.
 Tested with GNU (gfortran), Intel (ifort/ifx), IBM XL, and PGI compilers.
 
 LFortran (alpha) is evaluated in CI without being required: the *Matrix* workflow builds the tests with
-`fobis build --mode tests-lfortran` and reports how many pass. With LFortran 0.69.0, 206 of the 226 tests pass. The
+`fobis build --mode tests-lfortran` and reports how many pass. With LFortran 0.69.0, 156 of the 226 tests pass in CI. The
 known failures, and why each one fails, are listed in `scripts/ci/lfortran-known-failures.txt`. The LFortran build has
 no quad precision (`R16P` is `R8P`): its runtime cannot yet read a real of kind 16.
 
