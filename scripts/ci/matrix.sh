@@ -7,10 +7,11 @@
 # The families in NONBLOCKING_FAMILIES are evaluated, not enforced (PENF#42): the script always exits 0 for them and
 # reports in the job summary ($GITHUB_STEP_SUMMARY) and as ::warning:: annotations. Their known failures are listed in
 # scripts/ci/<family>-known-failures.txt (`name  category  note`); against that list a failing test is a regression and
-# a passing one is fixed. Any other family exits with the real status of the build and of the tests.
+# a passing one is fixed. Any other family exits with the real status of the build and of the tests. None is
+# non-blocking today: LFortran was until its main passed all the tests (226/226 in CI at 0.69.0-1194-g9b81e3c1f).
 set -uo pipefail
 
-NONBLOCKING_FAMILIES="lfortran"
+NONBLOCKING_FAMILIES=""
 
 echo "toolchain: $TOOLCHAIN ($TOOLCHAIN_OS, $TOOLCHAIN_FAMILY), FC=$FC"
 compiler=$("$FC" --version 2>&1 | head -1)

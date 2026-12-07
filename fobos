@@ -9,7 +9,7 @@ authors    = Stefano Zaghi
 
 [scaffold]
 toolchain = linux-gnu
-# LFortran, evaluated without failing CI: scripts/ci/matrix.sh always exits 0 for it (PENF#42)
+# LFortran, required like any other compiler since its main passes all the tests (PENF#42)
 matrix    = linux-lfortran
 
 # the one-line installer, scripts/install.sh (FoBiS#217): the modes and the makefile's outputs that differ from its
@@ -178,7 +178,7 @@ build_dir = ./static/
 output    = libpenf.a
 mklib     = static
 
-# LFortran (alpha, evaluated by the non-blocking Matrix workflow, PENF#42)
+# LFortran (alpha, tested by the Matrix workflow, PENF#42)
 [static-lfortran]
 template  = template-static-lfortran
 target    = src/lib/penf.F90
