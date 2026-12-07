@@ -207,14 +207,14 @@ compiler     = pgi
 cflags       = -c -O3
 exclude_dirs = $EXDIRS
 
-# no PENF_R16P: LFortran 0.69 has kind 16 (selected_real_kind(33,4931) = 16), but its runtime lacks
-# _lfortran_string_read_f128, so a build with quad precision does not link (PENF#42, D2)
+# PENF_R16P since LFortran's main 0.69.0-1194-g9b81e3c1f (the fortran-toolchains image): 0.69.0's runtime lacked
+# _lfortran_string_read_f128, so a build with quad precision did not link (PENF#42 D2, #43 B1)
 [template-static-lfortran]
 template = template-base
 compiler = lfortran
 cflags   = $CSTATIC_LF $OPTIMIZE
 lflags   = $OPTIMIZE
-preproc  = -D_ASCII_SUPPORTED -D_UCS4_SUPPORTED
+preproc  = -D_ASCII_SUPPORTED -D_UCS4_SUPPORTED -DPENF_R16P
 
 [template-shared-gnu]
 template = template-base

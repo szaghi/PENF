@@ -8,9 +8,6 @@
 # reports in the job summary ($GITHUB_STEP_SUMMARY) and as ::warning:: annotations. Their known failures are listed in
 # scripts/ci/<family>-known-failures.txt (`name  category  note`); against that list a failing test is a regression and
 # a passing one is fixed. Any other family exits with the real status of the build and of the tests.
-#
-# Run it as root in the image, as GitHub's job containers do: as another user LFortran 0.69 cannot open read-only
-# files (lfortran/lfortran#16346), which fails the penf_allocatable_memory doctests that read /proc/meminfo.
 set -uo pipefail
 
 NONBLOCKING_FAMILIES="lfortran"
