@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="674" height="367" viewBox="0 0 674 367" role="img" aria-label="bits: sizes, bit patterns, byte order">
+<title>bits: sizes, bit patterns, byte order</title>
+<rect x="0.5" y="0.5" width="673" height="366" rx="8" fill="#141820" stroke="#222831"/>
+<path d="M0.5 32V8.5a8 8 0 0 1 8-8h657a8 8 0 0 1 8 8V32z" fill="#0a0d11" stroke="#222831"/>
+<circle cx="18" cy="16" r="6" fill="#8b949e"/><circle cx="38" cy="16" r="6" fill="#8b949e"/><circle cx="58" cy="16" r="6" fill="#8b949e"/>
+<text x="337.0" y="21" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#a9b1bb">bits: sizes, bit patterns, byte order</text>
+<text font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e8ecf0" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#6dd6e3">$</tspan> ./bits</tspan>
+<tspan x="18" y="78">bit_size(1._R16P)   128</tspan>
+<tspan x="18" y="97">bit_size(1._R4P)     32</tspan>
+<tspan x="18" y="116">bit_size(&#x27;PENF&#x27;)     32</tspan>
+<tspan x="18" y="135">byte_size(1._R8P)     8</tspan>
+<tspan x="18" y="154">byte_size(1_I2P)      2</tspan>
+<tspan x="18" y="173">digit(-2026_I4P)      4</tspan>
+<tspan x="18" y="192"></tspan>
+<tspan x="18" y="211">bstr(n=1._R4P)     00111111100000000000000000000000</tspan>
+<tspan x="18" y="230">bstr(n=-1._R4P)    10111111100000000000000000000000</tspan>
+<tspan x="18" y="249">bstr(n=-1_I2P)     1111111111111111</tspan>
+<tspan x="18" y="268">bcton(bstr(n=-1._R4P), knd=1._R4P) -1.0</tspan>
+<tspan x="18" y="287"></tspan>
+<tspan x="18" y="306">check_endian: little endian (endian == endianL)</tspan>
+</text></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="674" height="367" viewBox="0 0 674 367" role="img" aria-label="kinds: the portable kinds">
+<title>kinds: the portable kinds</title>
+<rect x="0.5" y="0.5" width="673" height="366" rx="8" fill="#141820" stroke="#222831"/>
+<path d="M0.5 32V8.5a8 8 0 0 1 8-8h657a8 8 0 0 1 8 8V32z" fill="#0a0d11" stroke="#222831"/>
+<circle cx="18" cy="16" r="6" fill="#8b949e"/><circle cx="38" cy="16" r="6" fill="#8b949e"/><circle cx="58" cy="16" r="6" fill="#8b949e"/>
+<text x="337.0" y="21" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#a9b1bb">kinds: the portable kinds</text>
+<text font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e8ecf0" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#6dd6e3">$</tspan> ./kinds</tspan>
+<tspan x="18" y="78">kind  bits bytes  format      largest value</tspan>
+<tspan x="18" y="97">R16P   128    16  (E45.36E4)  +0.118973149535723176508575932662800702E+4933</tspan>
+<tspan x="18" y="116">R8P     64     8  (E25.17E3)  +0.17976931348623157E+309</tspan>
+<tspan x="18" y="135">R4P     32     4  (E16.9E2)   +0.340282347E+39</tspan>
+<tspan x="18" y="154">I8P     64     8  (I20)       +9223372036854775807</tspan>
+<tspan x="18" y="173">I4P     32     4  (I11)       +2147483647</tspan>
+<tspan x="18" y="192">I2P     16     2  (I6)        +32767</tspan>
+<tspan x="18" y="211">I1P      8     1  (I4)        +127</tspan>
+<tspan x="18" y="230"></tspan>
+<tspan x="18" y="249">print FR8P, -1._R8P</tspan>
+<tspan x="18" y="268">-0.10000000000000000E+001</tspan>
+<tspan x="18" y="287">print FI4P, -1_I4P</tspan>
+<tspan x="18" y="306">         -1</tspan>
+</text></svg>

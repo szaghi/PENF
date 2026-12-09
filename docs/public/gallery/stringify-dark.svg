@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="674" height="367" viewBox="0 0 674 367" role="img" aria-label="stringify: numbers to strings and back">
+<title>stringify: numbers to strings and back</title>
+<rect x="0.5" y="0.5" width="673" height="366" rx="8" fill="#141820" stroke="#222831"/>
+<path d="M0.5 32V8.5a8 8 0 0 1 8-8h657a8 8 0 0 1 8 8V32z" fill="#0a0d11" stroke="#222831"/>
+<circle cx="18" cy="16" r="6" fill="#8b949e"/><circle cx="38" cy="16" r="6" fill="#8b949e"/><circle cx="58" cy="16" r="6" fill="#8b949e"/>
+<text x="337.0" y="21" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#a9b1bb">stringify: numbers to strings and back</text>
+<text font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e8ecf0" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#6dd6e3">$</tspan> ./stringify</tspan>
+<tspan x="18" y="78">str(n=x)                        +0.10000000000000001E+000</tspan>
+<tspan x="18" y="97">str(n=x, compact=.true.)        +0.1</tspan>
+<tspan x="18" y="116">str(n=x/3, compact=.true.)      +0.03333333333333333</tspan>
+<tspan x="18" y="135">str(n=[x, -x], compact=.true.)  +0.1,-0.1</tspan>
+<tspan x="18" y="154">strz(n=42_I4P, nz_pad=6)        000042</tspan>
+<tspan x="18" y="173">cton(str=&#x27;-1.5&#x27;, knd=x)         -1.5</tspan>
+<tspan x="18" y="192">cton(str=&#x27;-15&#x27;, knd=1_I8P)      -15</tspan>
+<tspan x="18" y="211"></tspan>
+<tspan x="18" y="230">read back exactly by cton, x = 1._R8P/k for k = 1..100000:</tspan>
+<tspan x="18" y="249">  str(n=x)                      100000 of 100000</tspan>
+<tspan x="18" y="268">  str(n=x, compact=.true.)      100000 of 100000</tspan>
+</text></svg>

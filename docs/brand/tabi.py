@@ -7,7 +7,7 @@ Writes, under DOCS_DIR (default: the docs/ folder this script lives in):
   public/favicon.svg                         the small cut, following the visitor's light/dark setting
   public/favicon-16.png, favicon-32.png,     PNG fallbacks, washi tile, plus the iOS home-screen icon
   public/apple-touch-icon.png, favicon.ico   (PNGs need rsvg-convert, the .ico needs ImageMagick)
-  public/icons/<name>.svg, <name>-dark.svg   the nine feature icons
+  public/icons/<name>.svg, <name>-dark.svg   the ten feature icons
 
 The mark, Tabi 旅: an inrō worn on the road, hung from the obi by its netsuke and swinging as you walk.
 The one thing in colour is the ojime bead that keeps the five tiers (the kinds) shut; the carved seal
@@ -31,9 +31,9 @@ WASHI = dict(ground="#f3ede1", raised="#f7f2e8", ink="#1d1b18", mesh="#6f6a62", 
 NIGHT = dict(ground="#0e1116", raised="#141820", ink="#e8ecf0", mesh="#8b949e", acc="#3fc8d8")
 OPACITY = [0.62, 0.384, 0.186]          # AMR levels 0, 1, 2
 ICONS = ["integer-kinds", "real-kinds", "number-to-string", "string-to-number", "binary-strings",
-         "format-strings", "limits", "endianness", "multi-licensed"]
+         "format-strings", "limits", "endianness", "memory", "multi-licensed"]
 LABELS = ["Integer kinds", "Real kinds", "Number to string", "String to number", "Binary strings",
-          "Format strings", "Min and max limits", "Endianness", "Multi-licensed"]
+          "Format strings", "Min and max limits", "Endianness", "Allocatable memory", "Multi-licensed"]
 W = 1.9
 
 def M():
@@ -144,6 +144,10 @@ def inro_icons():
     p = P(2060); case(p, 4.5, 19.5, 3.6, 20.4, 0, 2.0); p.s([(6.2, 12.1), (12, 11.8), (17.8, 12.0)], 1.7, a=True); I.append(p.out())
     p = P(2070); case(p, 2.6, 10.4, 9.5, 19.5, 1, 1.5); p.b(6.5, 6.0, 1.9, 1.6, a=True)
     case(p, 13.6, 21.4, 4.5, 14.5, 1, 1.5); p.b(17.5, 18.0, 1.9, 1.6); I.append(p.out())
+    p = P(2080); case(p, 3.0, 21.0, 4.0, 14.0, 0, 1.8)  # memory: an array of three cells and its bounds
+    p.s([(9.0, 5.6), (9.1, 12.4)], 0.85, "even"); p.s([(15.0, 5.6), (14.9, 12.4)], 0.85, "even")
+    p.s([(3.6, 17.4), (3.4, 20.6)], 1.6, a=True); p.s([(20.4, 17.4), (20.6, 20.6)], 1.6, a=True)
+    p.s([(4.4, 19.0), (12, 18.8), (19.6, 19.0)], 0.7, "even"); I.append(p.out())
     return I
 
 

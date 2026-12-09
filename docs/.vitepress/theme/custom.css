@@ -78,3 +78,24 @@
   width: 52px;
   height: 52px;
 }
+
+/* the gallery of the home page: terminal windows rendered by scripts/gallery.sh, each in a light and a dark drawing,
+   the page showing the one of its theme; three to a row on a wide screen, one on a phone */
+.vp-doc .penf-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 16px 0;
+}
+.vp-doc .penf-gallery figure { margin: 0; }
+.vp-doc .penf-gallery figure p { margin: 0; }
+.vp-doc .penf-gallery img { width: 100%; height: auto; }
+.vp-doc .penf-gallery figcaption p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+.vp-doc .penf-gallery .dark-only { display: none; }
+.dark .vp-doc .penf-gallery .light-only { display: none; }
+.dark .vp-doc .penf-gallery .dark-only { display: block; }
